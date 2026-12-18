@@ -11,3 +11,7 @@ README	Documentación en inglés.
 MIT License	Licencia de código abierto.
 Contributing	Guía para colaboradores.
 [devkit-github-project.zip](https://github.com/user-attachments/files/36536315/devkit-github-project.zip)
+python -m pip install -e .
+devkit summary .
+devkit todos .
+devkit large-files . --min-size 1
