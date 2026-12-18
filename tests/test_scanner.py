@@ -9,10 +9,10 @@ class ScannerTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
-        (self.root / "main.py").write_text("# TODO: add feature\\nprint('hello')\\n", encoding="utf-8")
-        (self.root / "notes.md").write_text("Remember to review this.\\n", encoding="utf-8")
+        (self.root / "main.py").write_text("# TODO: add feature\nprint('hello')\n", encoding="utf-8")
+        (self.root / "notes.md").write_text("Remember to review this.\n", encoding="utf-8")
         (self.root / ".git").mkdir()
-        (self.root / ".git" / "ignored.txt").write_text("TODO ignored\\n", encoding="utf-8")
+        (self.root / ".git" / "ignored.txt").write_text("TODO ignored\n", encoding="utf-8")
 
     def tearDown(self):
         self.temp.cleanup()
