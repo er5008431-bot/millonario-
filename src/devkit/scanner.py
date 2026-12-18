@@ -1,10 +1,7 @@
 from collections import Counter
 from pathlib import Path
 
-SKIP_DIRS = {
-    ".git", ".hg", ".svn", ".venv", "venv", "node_modules",
-    "__pycache__", ".mypy_cache", ".pytest_cache", "dist", "build",
-}
+SKIP_DIRS = {".git", ".hg", ".svn", ".venv", "venv", "node_modules", "__pycache__", ".mypy_cache", ".pytest_cache", "dist", "build"}
 MARKERS = ("TODO", "FIXME", "XXX")
 
 
@@ -12,10 +9,7 @@ def iter_files(root: Path):
     root = root.resolve()
     for path in root.rglob("*"):
         if path.is_file():
-            try:
-                relative = path.relative_to(root)
-            except ValueError:
-                continue
+            relative = path.relative_to(root)
             if not any(part in SKIP_DIRS for part in relative.parts):
                 yield path
 
@@ -32,24 +26,19 @@ def project_summary(root: Path):
         counts[path.suffix.lower() or "[no extension]"] += 1
         total_bytes += size
         total_files += 1
-    return {
-        "root": str(root.resolve()),
-        "files": total_files,
-        "bytes": total_bytes,
-        "extensions": counts,
-    }
+    return {"root": str(root.resolve()), "files": total_files, "bytes": total_bytes, "extensions": counts}
 
 
 def looks_like_text(path: Path):
     try:
-        sample = path.read_bytes()[:8192]
+        return b"\0" not in path.read_bytes()[:8192]
     except OSError:
         return False
-    return b"\\0" not in sample
 
 
 def find_markers(root: Path):
     results = []
+    root = root.resolve()
     for path in iter_files(root):
         if not looks_like_text(path):
             continue
@@ -58,12 +47,7 @@ def find_markers(root: Path):
                 for line_number, line in enumerate(handle, start=1):
                     found = [marker for marker in MARKERS if marker in line]
                     if found:
-                        results.append({
-                            "path": str(path.relative_to(root.resolve())),
-                            "line": line_number,
-                            "markers": found,
-                            "text": line.strip(),
-                        })
+                        results.append({"path": str(path.relative_to(root)), "line": line_number, "markers": found, "text": line.strip()})
         except OSError:
             continue
     return results
