@@ -1,17 +1,59 @@
-# millonario-
-Mi propuesta es crear una herramienta de código abierto que ayude a otros programadores a detectar problemas, analizar código y mejorar sus proyectos.
-Objetivo: reunir herramientas útiles para desarrolladores en una sola aplicación sencilla, rápida y gratuita.
-Qué incluye?
-Funcionalidad	Descripción
-Project Summary	Analiza archivos y tamaños.
-TODO Scanner	Encuentra tareas pendientes en el código.
-Large Files	Detecta archivos demasiado grandes.
-Tests	Pruebas automáticas.
-README	Documentación en inglés.
-MIT License	Licencia de código abierto.
-Contributing	Guía para colaboradores.
-[devkit-github-project.zip](https://github.com/user-attachments/files/36536315/devkit-github-project.zip)
-python -m pip install -e .
-devkit summary .
-devkit todos .
-devkit large-files . --min-size 1
+# DevKit — Developer Toolkit
+
+A lightweight, open-source toolkit designed to help developers inspect, analyze, and improve their software projects.
+
+## Features
+
+- **Project Summary:** Analyze project files, extensions, and total size.
+- **TODO Scanner:** Find TODO, FIXME, and XXX markers in source code.
+- **Large File Finder:** Identify files that may need optimization.
+- **Privacy First:** All analysis runs locally on your machine.
+- **Lightweight:** Built with Python's standard library.
+
+## Requirements
+
+- Python 3.9 or newer.
+
+## Installation
+
+Clone the repository:
+
+    git clone https://github.com/er5008431-bot/millonario-.git
+
+Navigate to the project directory:
+
+    cd millonario-
+
+Install DevKit:
+
+    python -m pip install -e .
+
+## Usage
+
+Display project information:
+
+    devkit summary .
+
+Find pending tasks:
+
+    devkit todos .
+
+Find large files:
+
+    devkit large-files . --min-size 1
+
+## Project Goals
+
+Our goal is to create accessible, reliable, and useful tools that simplify everyday development tasks.
+
+## Privacy
+
+DevKit runs locally and does not upload project files or source code to external servers.
+
+## Contributing
+
+Contributions, suggestions, and feedback are welcome!
+
+## License
+
+MIT License.
