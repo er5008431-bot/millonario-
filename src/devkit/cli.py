@@ -28,7 +28,7 @@ def command_summary(args):
     print(f"Root: {data['root']}")
     print(f"Files scanned: {data['files']}")
     print(f"Total size: {format_size(data['bytes'])}")
-    print("\\nFile types:")
+    print("\nFile types:")
     for extension, count in data["extensions"].most_common():
         print(f"  {extension:<18} {count:>5}")
 
@@ -55,10 +55,7 @@ def command_large_files(args):
 
 
 def build_parser():
-    parser = argparse.ArgumentParser(
-        prog="devkit",
-        description="A lightweight toolkit for inspecting software projects.",
-    )
+    parser = argparse.ArgumentParser(prog="devkit", description="A lightweight toolkit for inspecting software projects.")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
